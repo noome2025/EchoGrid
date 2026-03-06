@@ -1,0 +1,59 @@
+/* Add your styles for the Payment page here */
+
+.payment-page {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.payment-details {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.order-summary, .payment-method {
+  width: 45%;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.order-summary h2, .payment-method h2 {
+  margin-bottom: 15px;
+}
+
+.payment-options button {
+  margin-right: 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+}
+
+.payment-options button:hover {
+  background-color: #0056b3;
+}
+
+.upi-payment input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.upi-payment button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: #28a745;
+  color: white;
+  cursor: pointer;
+}
+
+.upi-payment button:hover {
+  background-color: #218838;
+}

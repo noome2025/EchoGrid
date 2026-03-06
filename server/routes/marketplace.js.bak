@@ -1,0 +1,60 @@
+const express = require('express');
+const router = express.Router();
+const Listing = require('../models/Listing');
+
+router.get('/', async (req, res) => {
+    try {
+        const listings = await Listing.find({ status: 'active' })
+            .populate('sellerId', 'name email rating')
+            .sort({ createdAt: -1 })
+            .limit(20);
+        res.json(listings);
+    } catch (err) {
+        console.error('Error:', err);
+        res.status(500).json({ msg: 'Failed to fetch listings' });
+    }
+});
+
+router.get('/search', async (req, res) => {
+    try {
+        const { q, type } = req.query;
+        const query = { status: 'active' };
+        if (q) query.title = { $regex: q, $options: 'i' };
+        if (type) query.type = type;
+        const listings = await Listing.find(query)
+            .populate('sellerId', 'name email rating')
+            .limit(20);
+        res.json(listings);
+    } catch (err) {
+        res.status(500).json({ msg: 'Search failed' });
+    }
+});
+
+router.get('/:id', async (req, res) => {
+    try {
+        const listing = await Listing.findById(req.params.id)
+            .populate('sellerId', 'name email rating');
+        if (!listing) {
+            return res.status(404).json({ msg: 'Listing not found' });
+        }
+        res.json(listing);
+    } catch (err) {
+        res.status(500).json({ msg: 'Failed to fetch listing' });
+    }
+});
+
+router.get('/stats/overview', async (req, res) => {
+    try {
+        const totalListings = await Listing.countDocuments({ status: 'active' });
+        const stats = {
+            activeLis: totalListings || 0,
+            avgPrice: 4.50,
+            demandLevel: 'Moderate'
+        };
+        res.json(stats);
+    } catch (err) {
+        res.status(500).json({ msg: 'Failed to get stats' });
+    }
+});
+
+module.exports = router;
